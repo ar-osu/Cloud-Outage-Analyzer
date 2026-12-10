@@ -1,0 +1,21 @@
+=== 1. SHAPIRO-WILK NORMALITY TEST (MTTR) ===
+Cloudflare   | W = 0.6637 | p = 3.2021e-09 -> Non-Normal (Skewed)
+Discord      | W = 0.1488 | p = 1.7907e-15 -> Non-Normal (Skewed)
+GitHub       | W = 0.8655 | p = 4.1704e-05 -> Non-Normal (Skewed)
+OpenAI       | W = 0.6401 | p = 1.2574e-06 -> Non-Normal (Skewed)
+Vercel       | W = 0.4756 | p = 4.0825e-12 -> Non-Normal (Skewed)
+
+=== 2. KRUSKAL-WALLIS H-TEST (ALL PROVIDERS) ===
+H-statistic = 15.9474 | p-value = 3.0905e-03 -> Significant Difference (p < 0.05)
+
+=== 3. PAIRWISE MANN-WHITNEY U TESTS ===
+Cloudflare vs Discord    | U =  890.0 | p = 0.0278 (SIGNIFICANT)
+Cloudflare vs GitHub     | U =  900.0 | p = 0.0333 (SIGNIFICANT)
+Cloudflare vs OpenAI     | U =  301.0 | p = 0.0005 (SIGNIFICANT)
+Cloudflare vs Vercel     | U =  981.0 | p = 0.1203 (Not significant)
+Discord    vs GitHub     | U = 1235.0 | p = 0.9204 (Not significant)
+Discord    vs OpenAI     | U =  406.0 | p = 0.0141 (SIGNIFICANT)
+Discord    vs Vercel     | U = 1345.0 | p = 0.5146 (Not significant)
+GitHub     vs OpenAI     | U =  396.0 | p = 0.0102 (SIGNIFICANT)
+GitHub     vs Vercel     | U = 1326.0 | p = 0.6025 (Not significant)
+OpenAI     vs Vercel     | U =  854.0 | p = 0.0102 (SIGNIFICANT)
