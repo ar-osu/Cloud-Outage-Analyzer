@@ -30,6 +30,7 @@ def build_features():
     # Cleaning up any negative values ​​resulting from out-of-order updates
     df.loc[df["mtti_minutes"] < 0, "mtti_minutes"] = np.nan
     df.loc[df["remediation_minutes"] < 0, "remediation_minutes"] = np.nan
+    df.loc[df["mttr_minutes"] < 0, "mttr_minutes"] = np.nan
 
     # 4. Extracting the day of the week and the time of occurrence
     df["day_of_week"] = df["created_at"].dt.day_name()
