@@ -2,6 +2,7 @@ import sqlite3
 from pathlib import Path
 import pandas as pd
 import plotly.express as px
+from scipy import stats
 
 DB_PATH = Path("data/outages.db")
 REPORT_TXT_PATH = Path("data/statistical_report.txt")
@@ -95,6 +96,21 @@ def generate_html_report():
     # 5. Statistical Report Text
     stat_text = REPORT_TXT_PATH.read_text(encoding="utf-8") if REPORT_TXT_PATH.exists() else "Statistical report not found."
 
+    # Key conclusion, computed from the data
+    groups = {p: g["mttr_minutes"].dropna() for p, g in df.groupby("provider")}
+    medians = pd.Series({p: v.median() for p, v in groups.items()})
+
+    def describe(provider):
+        others = [o for o in groups if o != provider]
+        sig = [o for o in others
+               if stats.mannwhitneyu(groups[provider], groups[o]).pvalue < 0.05]
+        names = ", ".join(sig) if sig else "none"
+        return (f"<b>{provider}</b> (median MTTR <b>{medians[provider]:.1f} min</b>), "
+                f"significantly different from {len(sig)} of {len(others)} providers: {names}")
+
+    conclusion = (f"Fastest: {describe(medians.idxmin())}.<br>"
+                  f"Slowest: {describe(medians.idxmax())}.")
+
     # 6. Assemble Standalone Webpage
     html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -129,7 +145,7 @@ def generate_html_report():
         <div class="card">
             <h2>1. Executive Findings</h2>
             <div class="highlight">
-                <strong>Key Conclusion:</strong> <b>Cloudflare</b> achieves the fastest baseline recovery (Median MTTR: <b>39.8 min</b>), while <b>OpenAI</b> is statistically slower (Median MTTR: <b>84.1 min</b>, Mann-Whitney U <i>p</i> &lt; 0.05) compared to all other providers.
+                <strong>Key Conclusion:</strong><br>{conclusion}
             </div>
             {summary_table_html}
         </div>
