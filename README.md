@@ -8,14 +8,13 @@ An end-to-end Site Reliability Engineering (SRE) telemetry and statistical bench
 
 ## Key Statistical Findings
 
-Across 225 real incidents ingested from public Statuspage APIs:
+Across 225 real incidents ingested from public Statuspage APIs (13 with negative durations are excluded from MTTR):
 
-* Non-Normal Distribution: Shapiro-Wilk normality tests (p < 0.05 across all providers) confirm that incident recovery durations are heavily right-skewed, requiring non-parametric statistical methods rather than parametric means.
-* Cross-Provider Variance: The Kruskal-Wallis H-test (H = 9.7897, p = 0.0441) demonstrates statistically significant differences in recovery speed across the five platforms.
-* Benchmarking Leaders & Bottlenecks:
-  * Cloudflare achieves the fastest baseline recovery (Median MTTR: 39.82 min).
-  * OpenAI exhibits statistically slower resolution times (Median MTTR: 84.07 min, pairwise Mann-Whitney U p < 0.05 against all four competitors).
-  * Outlier Distortion: Rare catastrophic incidents inflate arithmetic averages dramatically (e.g., OpenAI's mean MTTR jumps from 84.07 min median to 640.68 min due to 2 IQR outliers).
+* **Non-Normal Distribution:** Shapiro-Wilk tests (p < 0.05 for all providers) show that recovery durations are not normally distributed, so non-parametric methods are used.
+* **Cross-Provider Variance:** The Kruskal-Wallis H-test (H = 11.37, p = 0.0227) shows a statistically significant difference across the five platforms.
+* **Slowest:** OpenAI (median MTTR 100.33 min), slower than all four others (pairwise Mann-Whitney U p < 0.05, uncorrected).
+* **Fastest median:** Cloudflare (48.61 min), though it is not significantly different from Discord, GitHub or Vercel.
+* **Outlier Distortion:** A few very long incidents inflate averages (OpenAI's mean is 671.67 min against a median of 100.33 min).
 
 ---
 
